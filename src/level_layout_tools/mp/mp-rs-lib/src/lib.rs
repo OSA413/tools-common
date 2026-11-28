@@ -1,8 +1,0 @@
-pub mod mp_set;
-pub mod mp_entry;
-pub mod convert {
-    pub mod from_json;
-    pub mod to_json;
-}
-
-pub static VERSION: &str = env!("CARGO_PKG_VERSION");
