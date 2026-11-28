@@ -69,7 +69,7 @@ impl std::fmt::Debug for CommonBinaryError {
             CommonBinaryError::PointerOutOfBounds(e) => write!(f, "PointerOutOfBounds when {} for {} at {}", e.when, e.source_len, e.pointer),
             CommonBinaryError::ProvidedSourceIsNotOfExpectedFormat(e) => write!(f, "{e}"),
             CommonBinaryError::StringTooLong(e) => write!(f, "StringTooLong when {} at {} with value {}", e.when, e.pointer, e.target_string),
-            CommonBinaryError::StringBadCharacter(e) => write!(f, "Detected non-ASCII character {:#04X} when {} at {} with value {}", e.bad_character, e.when, e.pointer, e.target_string),
+            CommonBinaryError::StringBadCharacter(e) => write!(f, "Detected bad character {:#04X} when {} at {} with value {}", e.bad_character, e.when, e.pointer, e.target_string),
         }
     }
 }
