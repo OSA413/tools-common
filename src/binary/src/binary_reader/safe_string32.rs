@@ -513,7 +513,7 @@ mod garbage_tests {
         let char = DISALLOWED_CHARACTERS[pointer];
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character {char:#04X} when reading garbage_string (safe_string) at {pointer} with value ")
+            format!("Detected bad character {char:#04X} when reading garbage_string (safe_string) at {pointer} with value ")
         );
     }
 
@@ -522,7 +522,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_BEGINNING, 0, "garbage_string_in_beginning_0").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_beginning_0 (safe_string) at 0 with value ")
+            format!("Detected bad character 0x2B when reading garbage_string_in_beginning_0 (safe_string) at 0 with value ")
         )
     }
 
@@ -539,7 +539,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_MIDDLE, 6, "garbage_string_in_middle_0").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_middle_0 (safe_string) at 6 with value ")
+            format!("Detected bad character 0x2B when reading garbage_string_in_middle_0 (safe_string) at 6 with value ")
         )
     }
 
@@ -548,7 +548,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_MIDDLE, 5, "garbage_string_in_middle_2").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_middle_2 (safe_string) at 6 with value e")
+            format!("Detected bad character 0x2B when reading garbage_string_in_middle_2 (safe_string) at 6 with value e")
         )
     }
 
@@ -565,7 +565,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_END, 0, "garbage_string_in_end_0").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_end_0 (safe_string) at 10 with value end_before")
+            format!("Detected bad character 0x2B when reading garbage_string_in_end_0 (safe_string) at 10 with value end_before")
         )
     }
 
@@ -574,7 +574,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_END, 4, "garbage_string_in_end_1").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_end_1 (safe_string) at 10 with value before")
+            format!("Detected bad character 0x2B when reading garbage_string_in_end_1 (safe_string) at 10 with value before")
         )
     }
     
@@ -583,7 +583,7 @@ mod garbage_tests {
         let result = read(&DISALLOWED_CHARACTER_IN_END, 10, "garbage_string_in_end_2").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            format!("Detected non-ASCII character 0x2B when reading garbage_string_in_end_2 (safe_string) at 10 with value ")
+            format!("Detected bad character 0x2B when reading garbage_string_in_end_2 (safe_string) at 10 with value ")
         )
     }
 
@@ -619,7 +619,7 @@ mod complex_tests {
         let result = read(&AMB_EXAMPLE, 0x00, "amb_example_0").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            "Detected non-ASCII character 0x21 when reading amb_example_0 (safe_string) at 0 with value "
+            "Detected bad character 0x21 when reading amb_example_0 (safe_string) at 0 with value "
         );
     }
 
@@ -643,7 +643,7 @@ mod complex_tests {
         let result = read(&TXB_EXAMPLE, 0x00, "txb_example_0").unwrap_err();
         assert_eq!(
             format!("{result:?}"),
-            "Detected non-ASCII character 0x21 when reading txb_example_0 (safe_string) at 0 with value "
+            "Detected bad character 0x21 when reading txb_example_0 (safe_string) at 0 with value "
         );
     }
 
